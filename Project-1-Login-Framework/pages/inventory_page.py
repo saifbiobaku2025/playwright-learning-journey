@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page, expect, Locator
 from pages.base_page import BasePage
 from pages.login_page import LoginPage
 
@@ -14,6 +14,11 @@ class InventoryPage(BasePage):
         login_page.navigate_to_login_page()
         login_page.login(username, password)
 
+    def add_product_to_cart(self, product_id: str):
+        product_button = self.page.locator(f"#add-to-cart-{product_id}")
+        self.expect_visible_now(product_button)
+        self.click(product_button)
+
     def logout(self):
         self.expect_visible_now(self.open_menu_button)
         self.click(self.open_menu_button)
@@ -23,4 +28,4 @@ class InventoryPage(BasePage):
     def is_logged_out(self) -> bool:
         login_page = LoginPage(self.page)
         return login_page.is_login_page_visible()
-     
+    
