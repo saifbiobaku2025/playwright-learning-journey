@@ -19,6 +19,3 @@ class shopping_flow:
 
     def get_count_of_items_in_cart(self) -> int:
         return self.cart_page.get_cart_item_count()
-
-
-  

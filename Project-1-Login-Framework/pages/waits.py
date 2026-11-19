@@ -8,5 +8,4 @@ def wait_for_spinner_gone(page: Page, spinner_selector: str = ".spinner") -> Non
         page (Page): The Playwright page object.
         spinner_selector (str): The CSS selector for the spinner element. Default is ".spinner".
     """
-    # Wait for the spinner to be hidden or detached from the DOM
-expect(page.locator(spinner_selector)).to_be_hidden(timeout=5000)    
+    expect(page.locator(spinner_selector)).to_be_hidden(timeout=5000)    

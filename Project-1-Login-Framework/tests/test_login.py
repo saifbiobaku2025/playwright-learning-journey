@@ -16,9 +16,7 @@ def test_login_with_valid_credentials(page: Page, case: dict):
     login_page = LoginPage(page)
     login_page.navigate_to_login_page()
     login_page.login(case["username"], case["password"])
-    expect(page).to_have_url(
-    "https://www.saucedemo.com/inventory.html"
-    ) 
+    expect(page).to_have_url(login_page.INVENTORY_URL)
     expect(login_page.menu_button).to_be_visible()
 
 def test_invalid_username(page: Page):

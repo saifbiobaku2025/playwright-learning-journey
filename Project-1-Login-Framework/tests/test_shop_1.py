@@ -11,7 +11,6 @@ def test_shop_add_backpack(page: Page):
     cart_item_count = shop.get_count_of_items_in_cart()
     assert cart_item_count == 1, f"Expected 1 item in the cart," f" but found {cart_item_count}"  
 
-
 def test_shop_remove_backpack(page: Page):
     login = login_flow(page)
     login.login("standard_user", "secret_sauce")
@@ -21,5 +20,5 @@ def test_shop_remove_backpack(page: Page):
     shop.remove_product_from_cart("sauce-labs-backpack")
     cart_item_count = shop.get_count_of_items_in_cart()
     print(f"Cart item count after removing backpack: {cart_item_count}")
-    assert cart_item_count == 0, f"Expected 0 items in the cart," f" but found {cart_item_count}"  
-
+    assert cart_item_count == 0, f"Expected 0 items in the cart," f" but found {cart_item_count}"
+    
